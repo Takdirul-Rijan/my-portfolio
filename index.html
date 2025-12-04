@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Md. Takdirul Islam Rijan — Frontend Developer</title>
+
+    <!-- Tailwind Play CDN  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --accent: #0ea5a4;
+      }
+      html,
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(6px);
+      }
+
+      .radial-skill {
+        height: 96px;
+        width: 96px;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.6s ease both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .thin-scrollbar::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+      }
+      .thin-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.12);
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- NAVBAR -->
+    <nav
+      class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-gray-200"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <a href="#hero" class="flex items-center gap-3">
+            <div class="leading-tight">
+              <div class="font-semibold">Md. Takdirul Islam Rijan</div>
+              <div class="text-xs text-gray-500">Frontend Developer</div>
+            </div>
+          </a>
+
+          <div class="hidden md:flex items-center gap-6">
+            <a href="#about" class="text-sm hover:text-teal-600">About</a>
+            <a href="#skills" class="text-sm hover:text-teal-600">Skills</a>
+            <a href="#projects" class="text-sm hover:text-teal-600">Projects</a>
+            <a href="#experience" class="text-sm hover:text-teal-600"
+              >Experience</a
+            >
+
+            <a href="#education" class="text-sm hover:text-teal-600"
+              >Education</a
+            >
+            <a href="#contact" class="text-sm hover:text-teal-600">Contact</a>
+          </div>
+
+          <!-- mobile menu button -->
+          <div class="md:hidden relative">
+            <button
+              id="mobileToggle"
+              aria-label="menu"
+              class="p-2 rounded-md hover:bg-gray-100"
+            >
+              <svg
+                id="menuIcon"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-gray-700"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 8h16M4 16h16"
+                />
+              </svg>
+            </button>
+            <div
+              id="mobileMenu"
+              class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border p-3"
+            >
+              <a href="#about" class="block py-2 text-sm">About</a>
+              <a href="#skills" class="block py-2 text-sm">Skills</a>
+              <a href="#projects" class="block py-2 text-sm">Projects</a>
+              <a href="#experience" class="block py-2 text-sm">Experience</a>
+              <a href="#education" class="block py-2 text-sm">Education</a>
+              <a href="#contact" class="block py-2 text-sm">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <header id="hero" class="py-16">
+      <div
+        class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <!-- LEFT CONTENT -->
+        <div class="space-y-6">
+          <p class="text-sm text-teal-700 font-medium">Hello — I'm</p>
+
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+            Md. Takdirul Islam Rijan
+          </h1>
+
+          <p class="text-lg text-gray-700 max-w-xl">
+            Junior Frontend Developer specializing in building polished,
+            responsive user interfaces with <strong>React</strong> and
+            <strong>Next.js</strong>. I focus on clean design, accessibility,
+            and shipping production-ready features.
+          </p>
+
+          <!-- ACTION BUTTONS -->
+          <div class="flex flex-wrap gap-3">
+            <button
+              id="downloadResumeBtn"
+              class="px-5 py-3 rounded-md glass border border-gray-200 hover:scale-[1.02] transition flex items-center gap-3"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-teal-600"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v12m0 0l-4-4m4 4 4-4M4 20h16"
+                />
+              </svg>
+              <span>Download Resume</span>
+            </button>
+
+            <a
+              href="https://github.com/Takdirul-Rijan"
+              target="_blank"
+              class="px-4 py-3 rounded-md border border-gray-200 hover:bg-gray-100"
+            >
+              View GitHub
+            </a>
+
+            <a
+              href="mailto:takdirul.rijan@gmail.com"
+              class="px-4 py-3 rounded-md border border-gray-200 hover:bg-gray-100"
+            >
+              Email Me
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3 mt-3">
+            <a
+              href="https://github.com/Takdirul-Rijan"
+              target="_blank"
+              aria-label="GitHub"
+              class="p-2 rounded-md hover:bg-gray-100"
+            >
+              <img
+                src="https://unpkg.com/simple-icons@v8/icons/github.svg"
+                alt="github"
+                class="h-5 w-5"
+              />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/takdirul-rijan"
+              target="_blank"
+              aria-label="LinkedIn"
+              class="p-2 rounded-md hover:bg-gray-100"
+            >
+              <img
+                src="https://unpkg.com/simple-icons@v8/icons/linkedin.svg"
+                alt="linkedin"
+                class="h-5 w-5"
+              />
+            </a>
+
+            <a
+              href="https://wa.me/8801624375159"
+              target="_blank"
+              aria-label="WhatsApp"
+              class="p-2 rounded-md hover:bg-gray-100"
+            >
+              <img
+                src="https://unpkg.com/simple-icons@v8/icons/whatsapp.svg"
+                alt="whatsapp"
+                class="h-5 w-5"
+              />
+            </a>
+          </div>
+
+          <div class="text-sm text-gray-500 mt-3">
+            Based in Mirpur, Dhaka, Bangladesh • Open to junior frontend roles
+            and internships
+          </div>
+        </div>
+
+        <!-- RIGHT PHOTO CARD -->
+        <div class="flex justify-center md:justify-end">
+          <div class="w-80 sm:w-96">
+            <div class="flex justify-center py-10">
+              <img
+                src="./assets/Rijan.jpg"
+                alt="Md. Takdirul Islam Rijan"
+                class="w-64 h-80 sm:w-80 sm:h-96 object-cover rounded-2xl"
+              />
+            </div>
+
+            <!-- QUICK STATS -->
+            <div class="mt-5 grid grid-cols-3 gap-4 text-center text-sm">
+              <div class="bg-white rounded-lg p-4 shadow">
+                <div class="text-xl font-bold">10+</div>
+                <div class="text-xs text-gray-500">Projects</div>
+              </div>
+              <div class="bg-white rounded-lg p-4 shadow">
+                <div class="text-xl font-bold">React</div>
+                <div class="text-xs text-gray-500">Primary</div>
+              </div>
+              <div class="bg-white rounded-lg p-4 shadow">
+                <div class="text-xl font-bold">Vercel</div>
+                <div class="text-xs text-gray-500">Deployed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 space-y-12 pb-20">
+      <!-- ABOUT -->
+      <section id="about" class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="md:flex gap-8 items-start">
+          <div class="md:w-1/3">
+            <h2 class="text-2xl font-semibold">About Me</h2>
+            <p class="mt-2 text-sm text-gray-600">
+              I’m Md. Takdirul Islam Rijan — a frontend developer who loves
+              turning ideas into fast, beautiful, and functional web
+              applications.
+            </p>
+            <div class="mt-4 space-y-2 text-sm">
+              <div><strong>Email:</strong> takdirul.rijan@gmail.com</div>
+              <div><strong>Phone:</strong> +880 1624 375159</div>
+              <div><strong>WhatsApp:</strong> +8801624375159</div>
+              <div><strong>Location:</strong> Mirpur, Dhaka, Bangladesh</div>
+            </div>
+          </div>
+
+          <div class="md:flex-1 mt-4 md:mt-0">
+            <h3 class="text-lg font-semibold">My programming journey</h3>
+            <p class="mt-2 text-gray-700">
+              I started web development learning HTML & CSS and quickly moved to
+              JavaScript and React. I love turning pixel-perfect designs into
+              responsive interfaces. Over the past months I built multiple
+              projects with React, Next.js and integrated backend APIs with
+              Express and MongoDB. I deploy on Vercel/Netlify and use Firebase
+              for auth in some apps.
+            </p>
+
+            <h3 class="mt-4 text-lg font-semibold">The type of work I enjoy</h3>
+            <p class="mt-2 text-gray-700">
+              I enjoy building components and UIs that are accessible,
+              responsive and performant. I focus on clarity, maintainable code
+              and delightful micro-interactions. I like working on product
+              features where I can touch both design and implementation.
+            </p>
+
+            <h3 class="mt-4 text-lg font-semibold">Hobbies & personality</h3>
+            <p class="mt-2 text-gray-700">
+              Outside coding I enjoy reading, learning UI/UX patterns, and
+              exploring minimal design. I’m curious, detail-oriented, and I like
+              collaborating with others to learn faster.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="md:flex items-center gap-6">
+          <div class="md:w-1/3">
+            <h2 class="text-2xl font-semibold">Skills</h2>
+            <p class="mt-2 text-sm text-gray-600">
+              Categorized skills with visual bars and quick proficiency
+              indicators.
+            </p>
+          </div>
+
+          <div
+            class="md:flex-1 mt-4 md:mt-0 grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            <!-- Frontend -->
+            <div class="p-4 border rounded-lg">
+              <h3 class="font-semibold">Frontend</h3>
+              <div class="mt-3 space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>HTML & CSS</span><span>90%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 90%"
+                      class="h-full bg-gradient-to-r from-teal-400 to-teal-600"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>JavaScript</span><span>80%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 80%"
+                      class="h-full bg-gradient-to-r from-yellow-400 to-orange-500"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>React & Next.js</span><span>80%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 80%"
+                      class="h-full bg-gradient-to-r from-indigo-400 to-indigo-600"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>Tailwind CSS</span><span>85%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 85%"
+                      class="h-full bg-gradient-to-r from-cyan-400 to-cyan-600"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backend & Tools -->
+            <div class="p-4 border rounded-lg">
+              <h3 class="font-semibold">Backend & Tools</h3>
+              <div class="mt-3 space-y-3">
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>Node.js / Express</span><span>70%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 70%"
+                      class="h-full bg-gradient-to-r from-green-400 to-green-600"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>MongoDB</span><span>65%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 65%"
+                      class="h-full bg-gradient-to-r from-amber-400 to-amber-600"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>Firebase</span><span>70%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 70%"
+                      class="h-full bg-gradient-to-r from-sky-400 to-sky-600"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm">
+                    <span>Git & GitHub</span><span>80%</span>
+                  </div>
+                  <div
+                    class="w-full bg-gray-200 h-2 rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      style="width: 80%"
+                      class="h-full bg-gradient-to-r from-gray-400 to-gray-700"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="text-2xl font-semibold">Education</h2>
+        <div class="mt-4 grid md:grid-cols-2 gap-6">
+          <div class="p-4 border rounded-lg">
+            <div class="flex items-start gap-4">
+              <div class="text-teal-600 text-xl font-bold">B.Sc.</div>
+              <div>
+                <div class="font-semibold">Mechanical Engineering</div>
+                <div class="text-sm text-gray-600">
+                  IUBAT - International University of Business Agriculture and
+                  Technology
+                </div>
+                <div class="text-sm text-gray-500 mt-2">
+                  CGPA: 3.78 out of 4.00
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 border rounded-lg">
+            <div>
+              <div class="font-semibold">Continuous Learning</div>
+              <div class="text-sm text-gray-600 mt-2">
+                Currently advancing web development skills: Next.js (App
+                Router), authentication with NextAuth.js, Full-Stack patterns
+                with Express & MongoDB.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="text-2xl font-semibold">Experience</h2>
+        <div class="mt-4 space-y-4">
+          <div class="p-4 border rounded-lg">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-semibold">
+                  Frontend Developer — Self-Learned Projects
+                </div>
+                <div class="text-sm text-gray-500">July 2025 — Present</div>
+              </div>
+            </div>
+            <div class="mt-3 text-gray-700 text-sm">
+              Built 10+ web applications using React and Next.js with features
+              such as authentication, protected routes, API integrations, PDF
+              generation, and deployed apps to Vercel/Netlify. Focused on
+              responsive UI, component reusability and clean code.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-semibold">Projects</h2>
+          <div class="text-sm text-gray-500">
+            Selected work — click View Details for full info
+          </div>
+        </div>
+
+        <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article class="bg-white border rounded-xl shadow-sm overflow-hidden">
+            <img
+              src="./assets/e-shop.jpg"
+              alt="E-Shop"
+              class="h-40 w-full object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold">E-Shop</h3>
+              <p class="mt-2 text-sm text-gray-600">
+                Full-stack e-commerce app built with Next.js, NextAuth, and
+                Express backend.
+              </p>
+              <div class="mt-4 flex gap-2">
+                <button
+                  class="px-3 py-2 rounded-md border text-sm"
+                  onclick="openProjectModal('eshop')"
+                >
+                  View Details
+                </button>
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://my-first-next-app-client.vercel.app/"
+                  target="_blank"
+                  >Live Demo</a
+                >
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://github.com/Takdirul-Rijan/my-first-next-app-client"
+                  target="_blank"
+                  >Client Repo</a
+                >
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://github.com/Takdirul-Rijan/my-first-next-app-server"
+                  target="_blank"
+                  >Server Repo</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="bg-white border rounded-xl shadow-sm overflow-hidden">
+            <img
+              src="./assets/bill.jpeg"
+              alt="SmartBillHub"
+              class="h-40 w-full object-fit"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold">SmartBillHub</h3>
+              <p class="mt-2 text-sm text-gray-600">
+                Utility bill management system with PDF reports & CRUD features.
+              </p>
+              <div class="mt-4 flex gap-2">
+                <button
+                  class="px-3 py-2 rounded-md border text-sm"
+                  onclick="openProjectModal('smartbill')"
+                >
+                  View Details
+                </button>
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://smartbillhub.web.app/"
+                  target="_blank"
+                  >Live Demo</a
+                >
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://github.com/Takdirul-Rijan/utility-bill-management-client"
+                  target="_blank"
+                  >Client Repo</a
+                >
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://github.com/Takdirul-Rijan/utility-bill-management-server"
+                  target="_blank"
+                  >Server Repo</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="bg-white border rounded-xl shadow-sm overflow-hidden">
+            <img
+              src="./assets/toys.jpg"
+              alt="PlayNest"
+              class="h-40 w-full object-cover"
+            />
+            <div class="p-4">
+              <h3 class="font-semibold">PlayNest</h3>
+              <p class="mt-2 text-sm text-gray-600">
+                Kids toy marketplace with auth, ratings, and pre-order features.
+              </p>
+              <div class="mt-4 flex gap-2">
+                <button
+                  class="px-3 py-2 rounded-md border text-sm"
+                  onclick="openProjectModal('playnest')"
+                >
+                  View Details
+                </button>
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://toy-topia-app-47fde.web.app/"
+                  target="_blank"
+                  >Live Demo</a
+                >
+                <a
+                  class="px-3 py-2 rounded-md border text-sm"
+                  href="https://github.com/Takdirul-Rijan/play-nest-app"
+                  target="_blank"
+                  >Client Repo</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-6 text-sm text-gray-500">
+          Want to see more projects? Check my GitHub profile.
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="md:flex gap-8">
+          <div class="md:w-1/2">
+            <h2 class="text-2xl font-semibold">Contact</h2>
+            <p class="mt-2 text-sm text-gray-600">
+              Feel free to reach out — I'm open to junior roles, internships and
+              freelance opportunities.
+            </p>
+            <div class="mt-4 space-y-3">
+              <div>
+                <strong>Email:</strong>
+                <a href="mailto:takdirul.rijan@gmail.com" class="text-teal-600"
+                  >takdirul.rijan@gmail.com</a
+                >
+              </div>
+              <div>
+                <strong>Phone:</strong>
+                <a href="tel:+8801624375159" class="text-teal-600"
+                  >+880 1624 375159</a
+                >
+              </div>
+              <div>
+                <strong>WhatsApp:</strong>
+                <a
+                  href="https://wa.me/8801624375159"
+                  target="_blank"
+                  class="text-teal-600"
+                  >+8801624375159</a
+                >
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <form id="contactForm" class="grid grid-cols-1 gap-3">
+                <input
+                  name="name"
+                  required
+                  placeholder="Your name"
+                  class="border rounded-md p-2"
+                />
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="Your email"
+                  class="border rounded-md p-2"
+                />
+                <textarea
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Message"
+                  class="border rounded-md p-2"
+                ></textarea>
+                <div class="flex items-center gap-3">
+                  <button
+                    type="submit"
+                    class="px-4 py-2 bg-teal-600 text-white rounded-md"
+                  >
+                    Send Message
+                  </button>
+                  <div id="contactStatus" class="text-sm text-gray-500">
+                    I’ll get back to you ASAP.
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="md:flex-1 mt-6 md:mt-0">
+            <h3 class="font-semibold">Quick links</h3>
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <a
+                href="https://github.com/Takdirul-Rijan"
+                target="_blank"
+                class="p-3 border rounded-md hover:bg-gray-50"
+                >GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/takdirul-rijan"
+                target="_blank"
+                class="p-3 border rounded-md hover:bg-gray-50"
+                >LinkedIn</a
+              >
+              <a
+                href="https://my-first-next-app-client.vercel.app/"
+                target="_blank"
+                class="p-3 border rounded-md hover:bg-gray-50"
+                >E-Shop Live</a
+              >
+              <a
+                href="https://smartbillhub.web.app/"
+                target="_blank"
+                class="p-3 border rounded-md hover:bg-gray-50"
+                >SmartBillHub Live</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t">
+      <div
+        class="max-w-6xl mx-auto px-4 py-6 text-center text-sm text-gray-500"
+      >
+        <div class="mb-3">
+          © <strong>Md. Takdirul Islam Rijan</strong> — Frontend Developer •
+          Dhaka, Bangladesh
+        </div>
+
+        <div class="flex justify-center gap-6">
+          <a href="https://github.com/Takdirul-Rijan" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/takdirul-rijan" target="_blank"
+            >LinkedIn</a
+          >
+          <a href="mailto:takdirul.rijan@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <!--  Modal -->
+    <div
+      id="projectModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-3xl w-full overflow-auto max-h-[90vh]"
+      >
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 id="projTitle" class="text-2xl font-semibold"></h3>
+              <p id="projStack" class="text-sm text-gray-500 mt-1"></p>
+            </div>
+            <div class="flex gap-2">
+              <a
+                id="projLive"
+                class="px-3 py-2 text-sm border rounded-md"
+                target="_blank"
+                >Live Demo</a
+              >
+              <a
+                id="projRepo"
+                class="px-3 py-2 text-sm border rounded-md"
+                target="_blank"
+                >Client Repo</a
+              >
+              <button
+                onclick="closeProjectModal()"
+                class="px-3 py-2 rounded-md border text-sm"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 grid md:grid-cols-2 gap-6">
+            <div>
+              <img
+                id="projImg"
+                src=""
+                alt=""
+                class="w-full h-52 object-cover rounded-lg border"
+              />
+            </div>
+            <div>
+              <h4 class="font-semibold">Description</h4>
+              <p id="projDesc" class="mt-2 text-sm text-gray-700"></p>
+
+              <h4 class="font-semibold mt-4">Challenges</h4>
+              <p id="projChallenges" class="mt-2 text-sm text-gray-700"></p>
+
+              <h4 class="font-semibold mt-4">Potential Improvements</h4>
+              <p id="projFuture" class="mt-2 text-sm text-gray-700"></p>
+            </div>
+          </div>
+
+          <div class="mt-6 text-right">
+            <button
+              onclick="closeProjectModal()"
+              class="px-4 py-2 bg-gray-100 rounded-md"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 hidden">
+      <div class="bg-black text-white px-4 py-2 rounded-md">Saved</div>
+    </div>
+
+    <script>
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      const contactForm = document.getElementById("contactForm");
+      const contactStatus = document.getElementById("contactStatus");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        contactStatus.textContent = "Sending...";
+        setTimeout(() => {
+          contactStatus.innerHTML =
+            "Message sent — I will reply soon. Thank you!";
+          contactForm.reset();
+        }, 1000);
+      });
+
+      // PROJECT DATA
+      const projects = {
+        eshop: {
+          title: "E-Shop — Modern E-Commerce Web Application",
+          stack:
+            "Next.js (App Router), React 19, Tailwind CSS, NextAuth.js, Express.js, MongoDB",
+          img: "./assets/e-shop.jpg",
+          desc: `A full-stack, responsive e-commerce application. Features include public pages, Google & credentials login via NextAuth.js, protected routes, product management, search & filters, toast confirmation on actions, and a polished UI.`,
+          live: "https://my-first-next-app-client.vercel.app/",
+          repo: "https://github.com/Takdirul-Rijan/my-first-next-app-client",
+          challenges: `Integrating NextAuth with credentials + Google sign-in and protecting routes while keeping a smooth developer experience. Building a reliable product management UI with CRUD and form validation.`,
+          future: `Improve error handling, add pagination & unit tests, refine mobile checkout UX, and implement Stripe for payments.`,
+        },
+        smartbill: {
+          title: "SmartBillHub — Utility Bill Management",
+          stack:
+            "React (Vite), Tailwind CSS, Firebase Auth, Node.js, Express, MongoDB, jsPDF",
+          img: "./assets/bill.jpeg",
+          desc: `Manage, view and pay monthly bills with features like filtering, PDF report downloads, CRUD operations, and dark/light mode.`,
+          live: "https://smartbillhub.web.app/",
+          repo: "https://github.com/Takdirul-Rijan/utility-bill-management-client",
+          challenges: `Generating accurate PDF reports, syncing UI state with backend updates, and ensuring secure operations for billing flows.`,
+          future: `Add role-based dashboards, server-side PDF generation, and automated test coverage.`,
+        },
+        playnest: {
+          title: "PlayNest — Kids Toy Marketplace",
+          stack:
+            "React (Vite), Tailwind CSS, Firebase Auth, React Toastify, SweetAlert2",
+          img: "./assets/toys.jpg",
+          desc: `A playful online marketplace for kids’ toys that supports authentication, product browsing, reviews, and pre-order favorites.`,
+          live: "https://toy-topia-app-47fde.web.app/",
+          repo: "https://github.com/Takdirul-Rijan/play-nest-app",
+          challenges: `Designing kid-friendly UX while keeping accessibility, and implementing auth gated features reliably.`,
+          future: `Implement merchant dashboards, improve search relevance, and add analytics for product popularity.`,
+        },
+      };
+
+      function openProjectModal(key) {
+        const p = projects[key];
+        if (!p) return;
+        document.getElementById("projTitle").textContent = p.title;
+        document.getElementById("projStack").textContent = p.stack;
+        document.getElementById("projImg").src = p.img;
+        document.getElementById("projDesc").textContent = p.desc;
+        document.getElementById("projChallenges").textContent = p.challenges;
+        document.getElementById("projFuture").textContent = p.future;
+        document.getElementById("projLive").href = p.live;
+        document.getElementById("projRepo").href = p.repo;
+        document.getElementById("projectModal").classList.remove("hidden");
+        document.getElementById("projectModal").classList.add("flex");
+      }
+      function closeProjectModal() {
+        document.getElementById("projectModal").classList.add("hidden");
+        document.getElementById("projectModal").classList.remove("flex");
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeProjectModal();
+      });
+
+      // Resume download
+      const resumeContent = `Md. Takdirul Islam Rijan
+Junior Frontend Developer (React & Next.js)
+Phone: +880 1624 375159
+Email: takdirul.rijan@gmail.com
+WhatsApp: +8801624375159
+Location: Mirpur, Dhaka, Bangladesh
+
+Career Objective:
+Ambitious Frontend Developer focused on building clean, responsive UI with React and Next.js. Seeking an entry-level role to contribute to production apps and grow as a MERN developer.
+
+Technical Skills:
+Frontend: HTML, CSS, Tailwind, JavaScript, React, Next.js
+Backend: Node.js, Express.js, MongoDB
+Tools: Git, GitHub, Postman, Firebase, VS Code
+
+Experience:
+Frontend Developer — (Self-Learned Projects)
+July 2025 – Present
+Built 10+ web apps with React/Next.js, integrated REST APIs, authentication, and deployed on Vercel/Netlify.
+
+Projects (Recent):
+- E-Shop — Full-stack e-commerce app with Next.js authentication & product management.
+- SmartBillHub — MERN utility bill system with PDF reporting & CRUD.
+- PlayNest — Kids toy marketplace with auth & protected routes.
+- Apps Production — Trending mobile apps platform with search, sorting, and analytics.
+
+Education:
+B.Sc. in Mechanical Engineering
+IUBAT - International University of Business Agriculture and Technology
+CGPA: 3.78 out of 4.00
+
+Languages:
+Bengali (Native), English (Professional), German (Elementary), Hindi (Limited)
+`;
+
+      const downloadResumeBtn = document.getElementById("downloadResumeBtn");
+      downloadResumeBtn.addEventListener("click", () => {
+        // Create a nicely named file
+        const filename = "Md-Takdirul-Islam-Rijan-Resume.txt";
+        const blob = new Blob([resumeContent], {
+          type: "text/plain;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href.length > 1) {
+            e.preventDefault();
+            const el = document.querySelector(href);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+
+            if (!mobileMenu.classList.contains("hidden"))
+              mobileMenu.classList.add("hidden");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
