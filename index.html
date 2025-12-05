@@ -917,57 +917,13 @@
         if (e.key === "Escape") closeProjectModal();
       });
 
-      // Resume download
-      const resumeContent = `Md. Takdirul Islam Rijan
-Junior Frontend Developer (React & Next.js)
-Phone: +880 1624 375159
-Email: takdirul.rijan@gmail.com
-WhatsApp: +8801624375159
-Location: Mirpur, Dhaka, Bangladesh
-
-Career Objective:
-Ambitious Frontend Developer focused on building clean, responsive UI with React and Next.js. Seeking an entry-level role to contribute to production apps and grow as a MERN developer.
-
-Technical Skills:
-Frontend: HTML, CSS, Tailwind, JavaScript, React, Next.js
-Backend: Node.js, Express.js, MongoDB
-Tools: Git, GitHub, Postman, Firebase, VS Code
-
-Experience:
-Frontend Developer — (Self-Learned Projects)
-July 2025 – Present
-Built 10+ web apps with React/Next.js, integrated REST APIs, authentication, and deployed on Vercel/Netlify.
-
-Projects (Recent):
-- E-Shop — Full-stack e-commerce app with Next.js authentication & product management.
-- SmartBillHub — MERN utility bill system with PDF reporting & CRUD.
-- PlayNest — Kids toy marketplace with auth & protected routes.
-- Apps Production — Trending mobile apps platform with search, sorting, and analytics.
-
-Education:
-B.Sc. in Mechanical Engineering
-IUBAT - International University of Business Agriculture and Technology
-CGPA: 3.78 out of 4.00
-
-Languages:
-Bengali (Native), English (Professional), German (Elementary), Hindi (Limited)
-`;
-
+      //  Resume download
       const downloadResumeBtn = document.getElementById("downloadResumeBtn");
       downloadResumeBtn.addEventListener("click", () => {
-        // Create a nicely named file
-        const filename = "Md-Takdirul-Islam-Rijan-Resume.txt";
-        const blob = new Blob([resumeContent], {
-          type: "text/plain;charset=utf-8",
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
+        window.open(
+          "https://drive.google.com/file/d/1zVveTjgDMxWXYbHXuRLQxcMeid309Qj8/view?usp=sharing",
+          "_blank"
+        );
       });
 
       document.querySelectorAll('a[href^="#"]').forEach((a) => {
